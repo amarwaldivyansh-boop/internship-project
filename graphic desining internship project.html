@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pixel & Craft Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --ink:#0E0E0E;--paper:#FAF9F6;--gold:#D4A853;--gold-lt:#F5E6C8;
+    --coral:#E8533A;--teal:#1A7A6E;--mist:#F0EEE8;
+    --fs-hero:clamp(2.8rem,6vw,5rem);--fs-h2:clamp(1.8rem,3.5vw,2.6rem);
+    --fs-h3:1.15rem;--fs-body:0.97rem;--ff-display:'Playfair Display',serif;
+    --ff-sans:'Space Grotesk',sans-serif;
+  }
+  body{font-family:var(--ff-sans);background:var(--paper);color:var(--ink);overflow-x:hidden;}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 5vw;border-bottom:1px solid rgba(14,14,14,.08);position:sticky;top:0;background:var(--paper);z-index:100;}
+  .logo{font-family:var(--ff-display);font-size:1.35rem;letter-spacing:-.02em;}
+  .logo span{color:var(--gold);}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{text-decoration:none;color:var(--ink);font-size:.88rem;font-weight:500;opacity:.7;transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{background:var(--ink);color:#fff;padding:.6rem 1.4rem;border-radius:2rem;font-size:.88rem;font-weight:600;text-decoration:none;transition:background .2s;}
+  .nav-cta:hover{background:#333;}
+  .hero{padding:5rem 5vw 4rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;min-height:88vh;}
+  .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold-lt);border:1px solid var(--gold);color:#8a6520;padding:.35rem 1rem;border-radius:2rem;font-size:.8rem;font-weight:600;margin-bottom:1.5rem;}
+  .hero-badge::before{content:'✦';font-size:.7rem;}
+  .hero h1{font-family:var(--ff-display);font-size:var(--fs-hero);line-height:1.08;letter-spacing:-.03em;margin-bottom:1.5rem;}
+  .hero h1 em{font-style:italic;color:var(--gold);}
+  .hero p{font-size:1.05rem;line-height:1.75;color:#555;max-width:420px;margin-bottom:2.2rem;}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+  .btn-primary{background:var(--ink);color:#fff;padding:.85rem 2rem;border-radius:2rem;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .2s;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-outline{border:1.5px solid var(--ink);padding:.85rem 2rem;border-radius:2rem;font-weight:600;font-size:.95rem;text-decoration:none;color:var(--ink);transition:background .2s;}
+  .btn-outline:hover{background:var(--mist);}
+  .hero-visual{position:relative;height:520px;}
+  .card-big{position:absolute;width:280px;height:340px;border-radius:20px;background:linear-gradient(135deg,#1A7A6E,#0d4f48);top:0;right:60px;display:flex;align-items:flex-end;padding:1.5rem;overflow:hidden;}
+  .card-big::before{content:'';position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.07);top:-60px;right:-40px;}
+  .card-big .label{color:rgba(255,255,255,.7);font-size:.78rem;display:block;margin-bottom:.3rem;}
+  .card-big h3{color:#fff;font-family:var(--ff-display);font-size:1.25rem;line-height:1.2;}
+  .card-sm{position:absolute;width:180px;height:210px;border-radius:16px;background:var(--gold);bottom:30px;right:0;display:flex;align-items:flex-end;padding:1.2rem;}
+  .card-sm h3{font-family:var(--ff-display);font-size:1.05rem;color:var(--ink);line-height:1.2;}
+  .card-accent{position:absolute;width:160px;height:140px;border-radius:16px;background:var(--ink);bottom:60px;left:10px;display:flex;flex-direction:column;justify-content:space-between;padding:1.2rem;}
+  .card-accent .num{font-family:var(--ff-display);font-size:2.2rem;color:var(--gold);}
+  .card-accent .lbl{font-size:.78rem;color:rgba(255,255,255,.6);}
+  .marquee-wrap{border-top:1px solid rgba(14,14,14,.1);border-bottom:1px solid rgba(14,14,14,.1);padding:.9rem 0;overflow:hidden;background:var(--ink);margin:2rem 0;}
+  .marquee-track{display:flex;gap:3rem;animation:marquee 18s linear infinite;width:max-content;}
+  .marquee-track span{color:rgba(255,255,255,.6);font-size:.88rem;font-weight:500;white-space:nowrap;}
+  .marquee-track span b{color:var(--gold);}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;padding:3rem 5vw;}
+  .stat{text-align:center;padding:2rem 1rem;border:1px solid rgba(14,14,14,.1);border-radius:16px;background:#fff;}
+  .stat .num{font-family:var(--ff-display);font-size:2.4rem;color:var(--ink);}
+  .stat .lbl{font-size:.82rem;color:#888;margin-top:.4rem;}
+  .section{padding:5rem 5vw;}
+  .section-eye{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin-bottom:.8rem;}
+  .section-h{font-family:var(--ff-display);font-size:var(--fs-h2);line-height:1.15;margin-bottom:2.5rem;}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+  .svc-card{background:#fff;border:1px solid rgba(14,14,14,.09);border-radius:18px;padding:2rem;transition:border-color .2s,transform .2s;cursor:pointer;}
+  .svc-card:hover{border-color:var(--gold);transform:translateY(-4px);}
+  .svc-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.2rem;}
+  .svc-card h3{font-size:var(--fs-h3);font-weight:600;margin-bottom:.6rem;}
+  .svc-card p{font-size:.88rem;color:#666;line-height:1.65;}
+  .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:240px 240px;gap:1.2rem;}
+  .port-item{border-radius:18px;overflow:hidden;position:relative;cursor:pointer;}
+  .port-item:first-child{grid-column:span 2;grid-row:span 2;}
+  .port-bg{width:100%;height:100%;display:flex;align-items:flex-end;padding:1.5rem;transition:transform .3s;}
+  .port-item:hover .port-bg{transform:scale(1.03);}
+  .port-label{background:rgba(14,14,14,.75);backdrop-filter:blur(4px);color:#fff;padding:.6rem 1rem;border-radius:10px;font-size:.82rem;font-weight:600;}
+  .testi-section{background:var(--ink);padding:5rem 5vw;}
+  .testi-section .section-eye{color:var(--gold);}
+  .testi-section .section-h{color:#fff;}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+  .testi-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:1.8rem;}
+  .testi-stars{color:var(--gold);font-size:1rem;margin-bottom:1rem;}
+  .testi-text{color:rgba(255,255,255,.8);font-size:.9rem;line-height:1.7;margin-bottom:1.5rem;}
+  .testi-author{display:flex;align-items:center;gap:.8rem;}
+  .testi-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;}
+  .testi-name{color:#fff;font-size:.88rem;font-weight:600;}
+  .testi-role{color:rgba(255,255,255,.5);font-size:.78rem;}
+  .process-list{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:1rem;}
+  .proc-step{padding:1.8rem;border:1px solid rgba(14,14,14,.09);border-radius:18px;background:#fff;}
+  .proc-num{font-family:var(--ff-display);font-size:2rem;color:var(--gold);margin-bottom:.8rem;}
+  .proc-step h3{font-size:1rem;font-weight:600;margin-bottom:.5rem;}
+  .proc-step p{font-size:.85rem;color:#777;line-height:1.6;}
+  .cta-section{background:var(--gold);padding:5rem 5vw;text-align:center;}
+  .cta-section h2{font-family:var(--ff-display);font-size:clamp(2rem,4vw,3.2rem);color:var(--ink);margin-bottom:1rem;}
+  .cta-section p{font-size:1.05rem;color:rgba(14,14,14,.7);margin-bottom:2rem;}
+  .btn-dark{background:var(--ink);color:#fff;padding:1rem 2.5rem;border-radius:2rem;font-weight:700;font-size:1rem;text-decoration:none;display:inline-block;transition:transform .2s;}
+  .btn-dark:hover{transform:translateY(-3px);}
+  footer{background:var(--ink);padding:3.5rem 5vw 2rem;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem;}
+  .ft-brand .logo{color:#fff;margin-bottom:.8rem;display:block;}
+  .ft-brand p{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.7;}
+  .ft-col h4{color:#fff;font-size:.88rem;font-weight:600;margin-bottom:1rem;}
+  .ft-col ul{list-style:none;}
+  .ft-col ul li{margin-bottom:.6rem;}
+  .ft-col ul li a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.85rem;transition:color .2s;}
+  .ft-col ul li a:hover{color:var(--gold);}
+  .ft-bottom{background:var(--ink);padding:1.2rem 5vw;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;}
+  .ft-bottom p{color:rgba(255,255,255,.4);font-size:.82rem;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Pixel<span>&</span>Craft</div>
+  <ul class="nav-links">
+    <li><a href="#">Work</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Get a Quote</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Award-winning Creative Studio</div>
+    <h1>Design that<br/><em>speaks</em> before<br/>words do.</h1>
+    <p>We craft bold visual identities, stunning graphics, and memorable brand experiences that make your business impossible to ignore.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary">View Our Work</a>
+      <a href="#" class="btn-outline">Let's Talk</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="card-big">
+      <div>
+        <span class="label">Brand Identity</span>
+        <h3>Kiran Jewels<br/>Rebrand 2024</h3>
+      </div>
+    </div>
+    <div class="card-sm">
+      <h3>Social<br/>Media Kit</h3>
+    </div>
+    <div class="card-accent">
+      <div class="num">98%</div>
+      <div class="lbl">Client satisfaction</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Brand Identity <b>✦</b></span>
+    <span>UI/UX Design <b>✦</b></span>
+    <span>Logo Design <b>✦</b></span>
+    <span>Social Media <b>✦</b></span>
+    <span>Packaging <b>✦</b></span>
+    <span>Motion Graphics <b>✦</b></span>
+    <span>Print Design <b>✦</b></span>
+    <span>Illustration <b>✦</b></span>
+    <span>Brand Identity <b>✦</b></span>
+    <span>UI/UX Design <b>✦</b></span>
+    <span>Logo Design <b>✦</b></span>
+    <span>Social Media <b>✦</b></span>
+    <span>Packaging <b>✦</b></span>
+    <span>Motion Graphics <b>✦</b></span>
+    <span>Print Design <b>✦</b></span>
+    <span>Illustration <b>✦</b></span>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="num">240+</div><div class="lbl">Projects Completed</div></div>
+  <div class="stat"><div class="num">80+</div><div class="lbl">Happy Clients</div></div>
+  <div class="stat"><div class="num">6</div><div class="lbl">Years of Experience</div></div>
+  <div class="stat"><div class="num">12</div><div class="lbl">Design Awards</div></div>
+</div>
+
+<section class="section">
+  <div class="section-eye">What We Do</div>
+  <h2 class="section-h">Creative services<br/>tailored for you</h2>
+  <div class="services-grid">
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#FEF3C7;">🎨</div>
+      <h3>Brand Identity</h3>
+      <p>Complete brand systems — logo, colors, typography, and guidelines that keep your identity consistent everywhere.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#DCFCE7;">📱</div>
+      <h3>UI/UX Design</h3>
+      <p>Intuitive, beautiful digital experiences for web and mobile that convert visitors into loyal customers.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#FEE2E2;">🎬</div>
+      <h3>Motion Graphics</h3>
+      <p>Eye-catching animations and videos that bring your brand story to life on every platform.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#E0F2FE;">📦</div>
+      <h3>Packaging Design</h3>
+      <p>Shelf-stopping packaging that communicates quality and makes your product irresistible at first glance.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#F3E8FF;">📣</div>
+      <h3>Social Media Design</h3>
+      <p>Cohesive, scroll-stopping content templates and strategies that grow your online presence fast.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#FFF7ED;">🖨️</div>
+      <h3>Print & Collateral</h3>
+      <p>Business cards, brochures, banners — everything printed, pixel-perfect and on-brand.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="section-eye">Our Work</div>
+  <h2 class="section-h">Projects we're<br/>proud of</h2>
+  <div class="portfolio-grid">
+    <div class="port-item">
+      <div class="port-bg" style="background:linear-gradient(160deg,#1A7A6E 0%,#0d3b36 100%);height:100%;align-items:flex-end;">
+        <div class="port-label">🏪 Aroma Café — Full Brand Identity</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <div class="port-bg" style="background:linear-gradient(135deg,#D4A853,#c4832a);height:100%;align-items:flex-end;">
+        <div class="port-label">📱 FinTrack App — UI/UX</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <div class="port-bg" style="background:linear-gradient(135deg,#E8533A,#b83420);height:100%;align-items:flex-end;">
+        <div class="port-label">📦 ZestKit — Packaging</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <div class="port-bg" style="background:linear-gradient(135deg,#4F46E5,#2d267a);height:100%;align-items:flex-end;">
+        <div class="port-label">🎬 NovaSpark — Motion Graphics</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <div class="port-bg" style="background:linear-gradient(135deg,#0E0E0E,#444);height:100%;align-items:flex-end;">
+        <div class="port-label">✨ Lumia — Luxury Brand</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--mist);">
+  <div class="section-eye">How We Work</div>
+  <h2 class="section-h">Our simple 4-step<br/>creative process</h2>
+  <div class="process-list">
+    <div class="proc-step">
+      <div class="proc-num">01</div>
+      <h3>Discovery</h3>
+      <p>We learn about your business, audience, and goals through a deep-dive strategy session.</p>
+    </div>
+    <div class="proc-step">
+      <div class="proc-num">02</div>
+      <h3>Concept</h3>
+      <p>Our designers craft multiple creative directions for you to explore and choose from.</p>
+    </div>
+    <div class="proc-step">
+      <div class="proc-num">03</div>
+      <h3>Refine</h3>
+      <p>We collaborate closely with you to perfect every detail until the design feels exactly right.</p>
+    </div>
+    <div class="proc-step">
+      <div class="proc-num">04</div>
+      <h3>Deliver</h3>
+      <p>Final files handed over in all formats, ready to use across every platform and medium.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testi-section">
+  <div class="section-eye">Client Love</div>
+  <h2 class="section-h">What our clients say</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Pixel&Craft completely transformed our brand. Our customers now recognize us instantly — it's made a huge difference to our sales."</p>
+      <div class="testi-author">
+        <div class="testi-av" style="background:#1A7A6E;color:#fff;">RM</div>
+        <div>
+          <div class="testi-name">Riya Mehta</div>
+          <div class="testi-role">Founder, Aroma Café</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Exceptional attention to detail. They delivered our full app UI in half the time we expected, and it looked absolutely stunning."</p>
+      <div class="testi-author">
+        <div class="testi-av" style="background:#D4A853;color:#0E0E0E;">AK</div>
+        <div>
+          <div class="testi-name">Arjun Kapur</div>
+          <div class="testi-role">CEO, FinTrack</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Our packaging went viral on Instagram the day we launched. Pixel&Craft understood our vision better than we did ourselves!"</p>
+      <div class="testi-author">
+        <div class="testi-av" style="background:#E8533A;color:#fff;">PS</div>
+        <div>
+          <div class="testi-name">Priya Sharma</div>
+          <div class="testi-role">Co-founder, ZestKit</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Ready to make your brand unforgettable?</h2>
+  <p>Let's create something extraordinary together. Your dream project starts with one conversation.</p>
+  <a href="#" class="btn-dark">Start Your Project →</a>
+</section>
+
+<footer>
+  <div class="ft-brand">
+    <span class="logo" style="font-family:'Playfair Display',serif;font-size:1.2rem;">Pixel<span style="color:#D4A853;">&</span>Craft</span>
+    <p>A creative design studio helping brands stand out through purposeful, beautiful design since 2018.</p>
+  </div>
+  <div class="ft-col">
+    <h4>Services</h4>
+    <ul>
+      <li><a href="#">Brand Identity</a></li>
+      <li><a href="#">UI/UX Design</a></li>
+      <li><a href="#">Motion Graphics</a></li>
+      <li><a href="#">Print Design</a></li>
+    </ul>
+  </div>
+  <div class="ft-col">
+    <h4>Company</h4>
+    <ul>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Our Work</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Careers</a></li>
+    </ul>
+  </div>
+  <div class="ft-col">
+    <h4>Contact</h4>
+    <ul>
+      <li><a href="#">hello@pixelcraft.in</a></li>
+      <li><a href="#">+91 98765 43210</a></li>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">Behance</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="ft-bottom">
+  <p>© 2024 Pixel&Craft Studio. All rights reserved.</p>
+  <p>Made with ♥ in India</p>
+</div>
+
+</body>
+</html>
